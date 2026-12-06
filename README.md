@@ -12,7 +12,7 @@
 ## 🐍 Зависимости
 
 ```bash
-     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv python-multipart
+     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv python-multipart redis
 ```
 
 ## ▶️ Запуск
@@ -49,3 +49,7 @@
 > 5 загрузка нескольких файлов сразу
 
 ![0.0.5](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/5.png)
+
+> 6 подключение redis
+
+![0.0.6](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/6.png)

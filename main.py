@@ -3,10 +3,11 @@ from typing import List, Annotated
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-from fastapi import FastAPI, Request, UploadFile, File
+from fastapi import FastAPI, Request, UploadFile, File, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import redis
 
 
 # Database configurations
@@ -32,12 +33,31 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
+# Создаём клиент Redis
+r = redis.Redis(
+    host="localhost",
+    port=6379,
+    db=0,
+    decode_responses=True,      # получаем строки, а не байты
+    socket_timeout=5,
+)
+
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
-    message = "My first step in FastApi!"
-    return templates.TemplateResponse("index.html",
-                                      {"request": request, "message": message})
+    try:
+        if r.ping():
+            redis_status = "connected"
+        else:
+            redis_status = "unresponsive"
+    except redis.ConnectionError:
+        redis_status = "error"
+
+    message = "My first step in FastAPI!"
+    return templates.TemplateResponse(
+        "index.html",
+        {"request": request, "message": message, "redis_status": redis_status}
+    )
 
 
 @app.post("/upload/")
