@@ -45,3 +45,7 @@
 > 4 статические файлы и загрузка файлов
 
 ![0.0.4](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/4.png)
+
+> 5 загрузка нескольких файлов сразу
+
+![0.0.5](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/5.png)

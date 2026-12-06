@@ -1,4 +1,5 @@
 import uvicorn
+from typing import List, Annotated
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
@@ -45,6 +46,17 @@ async def upload_file(file: UploadFile = File(...)):
         content = await file.read()
         f.write(content)
     return {"message": "File uploaded successfully"}
+
+
+@app.post("/upload-more/")
+async def upload_files(files: Annotated[List[UploadFile], File(description="Upload multiple files")]):
+    results = []
+    for file in files:
+        content = await file.read()
+        with open(file.filename, "wb") as f:
+            f.write(content)
+        results.append({"filename": file.filename, "size": len(content)})
+    return {"message": "Files uploaded successfully", "files": results}
 
 
 # CRUD operations
