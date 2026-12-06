@@ -37,31 +37,31 @@
 
 > 1 запуск обычный 
 
-![0.0.1](https://github.com/Gabryelf/Uno-Platform/docs/screens/1.png)
+![0.0.1](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/1.png)
 
 > 2 crud операции
 
-![0.0.2](https://github.com/Gabryelf/Uno-Platform/docs/screens/2.png)
+![0.0.2](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/2.png)
 
 > 3 интеграция базы данных
 
-![0.0.3](https://github.com/Gabryelf/Uno-Platform/docs/screens/3.png)
+![0.0.3](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/3.png)
 
 > 4 статические файлы и загрузка файлов
 
-![0.0.4](https://github.com/Gabryelf/Uno-Platform/docs/screens/4.png)
+![0.0.4](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/4.png)
 
 > 5 загрузка нескольких файлов сразу
 
-![0.0.5](https://github.com/Gabryelf/Uno-Platform/docs/screens/5.png)
+![0.0.5](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/5.png)
 
 > 6 подключение redis
 
-![0.0.6](https://github.com/Gabryelf/Uno-Platform/docs/screens/6.png)
+![0.0.6](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/6.png)
 
 > 6 настройка redis
 
-![0.0.7](https://github.com/Gabryelf/Uno-Platform/docs/screens/7.png)
+![0.0.7](https://github.com/Gabryelf/Uno-Platform/blob/main/docs/7.png)
 
 
 ## 👍 Благодарю сервис `geeksforgeeks` за помощь и стабильную документацию
