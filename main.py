@@ -1,12 +1,12 @@
 import uvicorn
-from fastapi import FastAPI
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, UploadFile, File
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+
 
 # Database configurations
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
@@ -37,6 +37,14 @@ async def read_root(request: Request):
     message = "My first step in FastApi!"
     return templates.TemplateResponse("index.html",
                                       {"request": request, "message": message})
+
+
+@app.post("/upload/")
+async def upload_file(file: UploadFile = File(...)):
+    with open(file.filename, "wb") as f:
+        content = await file.read()
+        f.write(content)
+    return {"message": "File uploaded successfully"}
 
 
 # CRUD operations

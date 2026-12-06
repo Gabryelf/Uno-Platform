@@ -12,21 +12,36 @@
 ## 🐍 Зависимости
 
 ```bash
-     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv
+     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv python-multipart
 ```
 
 ## ▶️ Запуск
 
+> 1 запуск обычный - файл main.py
+
+> 2 запуск для загрузки контента от пользователя 
+
 ```bash
      uvicorn main:app --reload
+     python -m uvicorn main:app --reload
 ```
 
 ## ▶📜 Демонстрация
 
-### 0.0.1 - 0.0.3
+### 0.0.1 - 0.0.4
+
+> 1 запуск обычный 
 
 ![0.0.1](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/1.png)
 
+> 2 crud операции
+
 ![0.0.2](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/2.png)
 
-![0.0.3](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/1.png)
+> 3 интеграция базы данных
+
+![0.0.3](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/3.png)
+
+> 4 статические файлы и загрузка файлов
+
+![0.0.4](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/4.png)

@@ -7,5 +7,10 @@
 <body>
       <h1>Geeks for Geeks</h1>
     <h1>{{ message }}</h1>
+
+    <form action="http://127.0.0.1:8000/upload/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
 </body>
 </html>
