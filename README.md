@@ -1,5 +1,5 @@
 # Multi Game Platform
-Сервер с шаблонизацией для разработки алгоритмов и игровых механик.
+Сервер с шаблонизацией для разработки на фреймворке FastAPI
 
 
 ## 📋 Команды
@@ -14,3 +14,15 @@
 ```bash
      pip install fastapi uvicorn sqlalchemy pydantic python-dotenv
 ```
+
+## ▶️ Запуск
+
+```bash
+     uvicorn main:app --reload
+```
+
+## ▶📜 Демонстрация
+
+### 0.0.1
+
+![0.0.1](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/1.png)
