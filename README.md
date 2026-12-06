@@ -23,6 +23,10 @@
 
 ## ▶📜 Демонстрация
 
-### 0.0.1
+### 0.0.1 - 0.0.3
 
 ![0.0.1](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/1.png)
+
+![0.0.2](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/2.png)
+
+![0.0.3](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/1.png)
