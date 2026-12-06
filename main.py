@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request, UploadFile, File, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-import redis
+from services.redis_stats import r, init_visits, get_visits, increment_visit
 
 
 # Database configurations
@@ -33,30 +33,16 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
-# Создаём клиент Redis
-r = redis.Redis(
-    host="localhost",
-    port=6379,
-    db=0,
-    decode_responses=True,      # получаем строки, а не байты
-    socket_timeout=5,
-)
-
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
-    try:
-        if r.ping():
-            redis_status = "connected"
-        else:
-            redis_status = "unresponsive"
-    except redis.ConnectionError:
-        redis_status = "error"
-
+    if r.ping():
+        redis_status = "connected"
+        visits = get_visits()
     message = "My first step in FastAPI!"
     return templates.TemplateResponse(
         "index.html",
-        {"request": request, "message": message, "redis_status": redis_status}
+        {"request": request, "message": message, "redis_status": redis_status, "visits": visits}
     )
 
 
@@ -118,6 +104,23 @@ async def delete_item(item_id: int):
     db.delete(db_item)
     db.commit()
     return {"message": "Item deleted successfully"}
+
+
+@app.post("/stats/visit")
+def increment_visit_route():
+    new_count = increment_visit()
+    return {"visits": new_count}
+
+
+@app.get("/stats/visits")
+def get_visits_route():
+    count = get_visits()
+    return {"visits": count}
+
+
+@app.on_event("startup")
+def startup_event():
+    init_visits()
 
 
 if __name__ == "__main__":

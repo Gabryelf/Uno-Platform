@@ -5,9 +5,14 @@
     <title>FastAPI Template</title>
 </head>
 <body>
-      <h1>Geeks for Geeks</h1>
-      <h1>{{ message }}</h1>
-      <p>Redis status: {{ redis_status }}</p>
+    <h1>Geeks for Geeks</h1>
+    <h1>{{ message }}</h1>
+    <p>Redis status: {{ redis_status }}</p>
+
+      <!-- Счётчик посещений -->
+    <div style="font-size: 1.2em; font-weight: bold; color: #2c3e50;">
+      Всего посещений сервера: {{ visits }}
+    </div>
 
     <form action="http://127.0.0.1:8000/upload/" method="post" enctype="multipart/form-data">
         <input type="file" name="file">

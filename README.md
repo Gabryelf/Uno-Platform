@@ -26,7 +26,12 @@
      python -m uvicorn main:app --reload
 ```
 
-## ▶📜 Демонстрация
+## 📋 Redis server msi
+```text
+    https://www.memurai.com/get-memurai
+```
+
+## 📜 Демонстрация
 
 ### 0.0.1 - 0.0.4
 
@@ -53,3 +58,12 @@
 > 6 подключение redis
 
 ![0.0.6](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/6.png)
+
+> 6 настройка redis
+
+![0.0.7](https://github.com/Gabryelf/Uno-Platform/tree/start/docs/screens/7.png)
+
+
+## 👍 Благодарю сервис `geeksforgeeks` за помощь и стабильную документацию
+
+[Посетить geeksforgeeks.org инструкция по FastApi](https://www.geeksforgeeks.org/python/introduction-to-fastapi/)
