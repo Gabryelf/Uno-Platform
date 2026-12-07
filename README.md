@@ -12,7 +12,7 @@
 ## 🐍 Зависимости
 
 ```bash
-     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv python-multipart redis
+     pip install fastapi uvicorn sqlalchemy pydantic python-dotenv python-multipart redis jinja2
 ```
 
 ## ▶️ Запуск
