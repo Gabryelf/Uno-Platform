@@ -1,4 +1,4 @@
-# Multi Game Platform
+# Multi Tech Platform
 Сервер с шаблонизацией для разработки на фреймворке FastAPI
 
 
